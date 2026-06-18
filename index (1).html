@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ancov Air Conditioning LLC — HVAC Contractor | Thonotosassa, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --slate:       #1E2D3D;
+  --slate-mid:   #2E4057;
+  --slate-light: #EBF0F5;
+  --orange:      #E8621A;
+  --orange-lt:   #FDF0E8;
+  --orange-dk:   #C4511A;
+  --white:       #FFFFFF;
+  --off:         #F9FAFB;
+  --g100:        #F3F4F6;
+  --g300:        #D1D5DB;
+  --g500:        #6B7280;
+  --g700:        #374151;
+  --text:        #111827;
+  --r:           8px;
+  --rlg:         16px;
+  --rxl:         24px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--g300);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+.nav-inner {
+  max-width: 1160px; margin: 0 auto; padding: 0 28px;
+  height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav-logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; flex-shrink: 0; }
+.nav-logo-name { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--slate); letter-spacing: -.3px; }
+.nav-logo-sub  { font-size: 10px; color: var(--orange); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--g700); font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: var(--r); transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--slate); background: var(--g100); }
+.btn-call {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--orange); color: white; font-size: 13px; font-weight: 600;
+  text-decoration: none; padding: 9px 20px; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+  transition: background .2s, transform .15s;
+}
+.btn-call:hover { background: var(--orange-dk); transform: translateY(-1px); }
+.btn-call svg { width: 14px; height: 14px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--slate); border-radius: 2px; transition: all .28s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu { display: none; flex-direction: column; padding: 12px 24px 24px; gap: 2px; border-top: 1px solid var(--g300); background: white; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { text-decoration: none; color: var(--g700); font-size: 15px; font-weight: 500; padding: 13px 4px; border-bottom: 1px solid var(--g100); }
+.mobile-menu .m-call { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; background: var(--orange); color: white; font-weight: 700; font-size: 15px; padding: 15px; border-radius: 100px; text-decoration: none; border-bottom: none; }
+
+/* HERO */
+.hero { min-height: 100vh; background: var(--slate); padding-top: 64px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -120px; right: -120px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(232,98,26,.18) 0%, transparent 70%); pointer-events: none; }
+.hero::after  { content: ''; position: absolute; bottom: -80px; left: -80px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(46,64,87,.6) 0%, transparent 70%); pointer-events: none; }
+.hero-body { flex: 1; display: flex; align-items: center; position: relative; z-index: 2; }
+.hero-inner { max-width: 1160px; margin: 0 auto; padding: 80px 28px 60px; width: 100%; display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: center; }
+.hero-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(232,98,26,.18); border: 1px solid rgba(232,98,26,.35); color: #F49B6B; font-size: 12px; font-weight: 600; letter-spacing: .5px; padding: 5px 13px; border-radius: 100px; margin-bottom: 24px; }
+.hero-pill span { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; display: inline-block; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(38px,5.5vw,62px); color: white; line-height: 1.1; letter-spacing: -.5px; margin-bottom: 20px; }
+.hero h1 .accent { color: var(--orange); }
+.hero-sub { font-size: 17px; color: rgba(255,255,255,.6); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-hp {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--orange); color: white; font-size: 15px; font-weight: 600;
+  padding: 14px 28px; border-radius: 100px; text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  animation: pulse-o 3s infinite;
+}
+.btn-hp:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,98,26,.4); animation: none; }
+@keyframes pulse-o { 0%,100% { box-shadow: 0 0 0 0 rgba(232,98,26,.45); } 50% { box-shadow: 0 0 0 10px rgba(232,98,26,0); } }
+.btn-hg { display: inline-flex; align-items: center; gap: 9px; background: transparent; color: rgba(255,255,255,.8); font-size: 15px; font-weight: 500; padding: 14px 28px; border-radius: 100px; border: 1.5px solid rgba(255,255,255,.2); text-decoration: none; transition: border-color .2s, background .2s, transform .15s; }
+.btn-hg:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.07); transform: translateY(-2px); }
+
+/* hero card */
+.hero-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--rxl); padding: 32px 28px; backdrop-filter: blur(8px); }
+.hero-card-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+.hero-stat-row { display: flex; flex-direction: column; gap: 18px; }
+.hero-stat { display: flex; align-items: center; gap: 14px; }
+.hsi { width: 40px; height: 40px; background: rgba(232,98,26,.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hsi svg { width: 19px; height: 19px; stroke: var(--orange); }
+.hero-stat-num { font-size: 22px; font-weight: 700; color: white; line-height: 1; }
+.hero-stat-label { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 2px; }
+.hcdiv { height: 1px; background: rgba(255,255,255,.08); margin: 2px 0; }
+
+/* STRIP */
+.trust-strip { background: var(--orange); }
+.strip-inner { max-width: 1160px; margin: 0 auto; padding: 0 28px; display: flex; align-items: stretch; }
+.strip-item { display: flex; align-items: center; gap: 10px; padding: 18px 32px 18px 0; color: white; font-size: 14px; font-weight: 600; flex: 1; border-right: 1px solid rgba(255,255,255,.2); }
+.strip-item:last-child { border-right: none; padding-right: 0; padding-left: 32px; }
+.strip-item:first-child { padding-left: 0; }
+.strip-item svg { width: 18px; height: 18px; stroke: rgba(255,255,255,.8); flex-shrink: 0; }
+
+/* SECTIONS */
+section { padding: 96px 28px; }
+.sec { max-width: 1160px; margin: 0 auto; }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+.label::before { content: ''; display: block; width: 20px; height: 2px; background: var(--orange); border-radius: 2px; }
+.sec-title { font-family: 'DM Serif Display', serif; font-size: clamp(28px,4vw,44px); color: var(--slate); line-height: 1.1; letter-spacing: -.5px; margin-bottom: 14px; }
+.sec-sub { font-size: 16px; color: var(--g500); line-height: 1.7; max-width: 500px; }
+
+/* FADE */
+.fi { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; }
+.fi.vis { opacity: 1; transform: translateY(0); }
+.fi.d1 { transition-delay: .08s; } .fi.d2 { transition-delay: .16s; } .fi.d3 { transition-delay: .24s; }
+.fi.d4 { transition-delay: .32s; } .fi.d5 { transition-delay: .40s; } .fi.d6 { transition-delay: .48s; }
+
+/* SERVICES */
+#services { background: var(--off); }
+.svc-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; gap: 24px; flex-wrap: wrap; }
+.svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.svc-card { background: white; border-radius: var(--rlg); border: 1px solid var(--g300); padding: 28px 26px; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.svc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(30,45,61,.1); border-color: transparent; }
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-num { font-family: 'DM Serif Display', serif; font-size: 42px; color: var(--g100); line-height: 1; margin-bottom: 12px; user-select: none; }
+.svc-card h3 { font-size: 16px; font-weight: 700; color: var(--slate); margin-bottom: 10px; }
+.svc-card p { font-size: 14px; color: var(--g500); line-height: 1.65; }
+
+/* ABOUT */
+#about { background: white; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-left p { font-size: 16px; color: var(--g500); line-height: 1.75; margin-bottom: 20px; }
+.yrs-badge { display: inline-flex; align-items: center; gap: 16px; background: var(--slate); color: white; border-radius: var(--rlg); padding: 20px 28px; margin-top: 8px; margin-bottom: 32px; }
+.yrs-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--orange); line-height: 1; }
+.yrs-text { font-size: 14px; font-weight: 600; line-height: 1.4; color: rgba(255,255,255,.85); }
+.proof-cards { display: flex; flex-direction: column; gap: 16px; }
+.proof-card { background: var(--off); border-radius: var(--rlg); border: 1px solid var(--g300); padding: 22px 24px; display: flex; align-items: flex-start; gap: 16px; transition: box-shadow .2s; }
+.proof-card:hover { box-shadow: 0 4px 16px rgba(30,45,61,.08); }
+.proof-icon { width: 42px; height: 42px; background: var(--orange-lt); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.proof-icon svg { width: 20px; height: 20px; stroke: var(--orange); }
+.proof-card h4 { font-size: 15px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+.proof-card p { font-size: 13px; color: var(--g500); line-height: 1.55; }
+
+/* REVIEWS */
+#reviews { background: var(--off); }
+.rev-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+.gbadge { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid var(--g300); border-radius: var(--rlg); padding: 14px 20px; }
+.gbadge-score { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--slate); line-height: 1; }
+.gbadge-stars { display: flex; gap: 2px; }
+.gbadge-stars svg { width: 14px; height: 14px; fill: #FBBF24; stroke: none; }
+.gbadge-label { font-size: 12px; color: var(--g500); margin-top: 3px; }
+.rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.rev-card { background: white; border-radius: var(--rlg); border: 1px solid var(--g300); padding: 26px; display: flex; flex-direction: column; gap: 16px; transition: transform .2s, box-shadow .2s; }
+.rev-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(30,45,61,.08); }
+.rev-stars { display: flex; gap: 3px; }
+.rev-stars svg { width: 14px; height: 14px; fill: #FBBF24; stroke: none; }
+.rev-text { font-size: 14px; color: var(--g700); line-height: 1.7; flex: 1; font-style: italic; }
+.rev-author { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--g100); }
+.rev-av { width: 34px; height: 34px; border-radius: 50%; background: var(--slate-light); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--slate); flex-shrink: 0; }
+.rev-name { font-size: 13px; font-weight: 700; color: var(--slate); }
+.rev-src  { font-size: 11px; color: var(--g500); }
+
+/* CONTACT */
+#contact { background: var(--slate); }
+#contact .label { color: #F49B6B; }
+#contact .label::before { background: #F49B6B; }
+#contact .sec-title { color: white; }
+#contact .sec-sub { color: rgba(255,255,255,.55); }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; margin-top: 52px; }
+.cdetails { display: flex; flex-direction: column; gap: 12px; }
+.cdetail { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--rlg); transition: background .2s; }
+.cdetail:hover { background: rgba(255,255,255,.08); }
+.cdi { width: 38px; height: 38px; background: rgba(232,98,26,.15); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cdi svg { width: 17px; height: 17px; stroke: var(--orange); }
+.cdl { font-size: 11px; color: rgba(255,255,255,.4); font-weight: 600; text-transform: uppercase; letter-spacing: .7px; margin-bottom: 3px; }
+.cdv { font-size: 15px; font-weight: 600; color: white; }
+.cdv a { color: inherit; text-decoration: none; }
+.cdv a:hover { color: var(--orange); }
+
+/* FORM */
+.form-wrap { background: white; border-radius: var(--rxl); padding: 36px 32px; }
+.form-wrap h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--slate); margin-bottom: 6px; }
+.form-wrap > p { font-size: 14px; color: var(--g500); margin-bottom: 24px; }
+.ui-note { font-size: 12px; color: var(--orange); background: var(--orange-lt); border-radius: var(--r); padding: 9px 13px; margin-bottom: 22px; display: flex; align-items: center; gap: 7px; }
+.ui-note svg { width: 13px; height: 13px; stroke: var(--orange); flex-shrink: 0; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+.fg input, .fg select, .fg textarea { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--off); border: 1.5px solid var(--g300); border-radius: var(--r); padding: 10px 13px; outline: none; transition: border-color .2s, box-shadow .2s; appearance: none; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232,98,26,.1); background: white; }
+.fg textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+.sel-wrap { position: relative; }
+.sel-wrap::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--g500); pointer-events: none; }
+.btn-submit { width: 100%; background: var(--orange); color: white; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; border: none; border-radius: 100px; padding: 14px 24px; cursor: pointer; margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s, transform .15s, box-shadow .2s; }
+.btn-submit:hover { background: var(--orange-dk); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,98,26,.35); }
+.btn-submit svg { width: 15px; height: 15px; }
+
+/* FOOTER */
+footer { background: var(--slate-mid); padding: 24px 28px; }
+.footer-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-logo { font-family: 'DM Serif Display', serif; font-size: 16px; color: rgba(255,255,255,.8); }
+.footer-copy { font-size: 13px; color: rgba(255,255,255,.35); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .svc-grid { grid-template-columns: repeat(2,1fr); }
+  .rev-grid { grid-template-columns: repeat(2,1fr); }
+  .contact-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .strip-inner { flex-wrap: wrap; }
+  .strip-item { flex: none; width: 50%; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .strip-item:nth-child(2) { border-right: none; }
+  .strip-item:nth-child(3),.strip-item:nth-child(4) { border-bottom: none; }
+  .strip-item:last-child { padding-left: 0; }
+}
+@media (max-width: 768px) {
+  section { padding: 72px 20px; }
+  .nav-links,.btn-call { display: none; }
+  .hamburger { display: flex; }
+  .svc-grid,.rev-grid { grid-template-columns: 1fr; }
+  .f-row { grid-template-columns: 1fr; }
+  .hero-inner { padding: 56px 20px 48px; }
+  .btn-hp,.btn-hg { width: 100%; justify-content: center; }
+  .hero-btns { flex-direction: column; }
+  .svc-header { flex-direction: column; align-items: flex-start; }
+  .rev-top { flex-direction: column; align-items: flex-start; }
+  .strip-inner { flex-direction: column; }
+  .strip-item { width: 100%; border-right: none; padding-left: 0; }
+}
+@media (max-width: 480px) {
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-name">Ancov Air Conditioning</span>
+      <span class="nav-logo-sub">LLC · Thonotosassa, FL</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:8139863983" class="btn-call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      (813) 986-3983
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" class="mnl">Services</a>
+    <a href="#about" class="mnl">About</a>
+    <a href="#reviews" class="mnl">Reviews</a>
+    <a href="#contact" class="mnl">Contact</a>
+    <a href="tel:8139863983" class="m-call">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      Call (813) 986-3983
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-body">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill"><span></span>Serving Hillsborough County for 15+ Years</div>
+        <h1>Thonotosassa's<br/><span class="accent">Trusted</span> HVAC<br/>Contractor</h1>
+        <p class="hero-sub">New installations, repairs, duct work, and maintenance — done right, priced fairly, and backed by 15 years of five-star customers.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-hp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            Get a Free Estimate
+          </a>
+          <a href="tel:8139863983" class="btn-hg">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            Call Now
+          </a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Why Ancov</div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <div class="hsi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div><div class="hero-stat-num">5.0 Stars</div><div class="hero-stat-label">20 Google Reviews</div></div>
+          </div>
+          <div class="hcdiv"></div>
+          <div class="hero-stat">
+            <div class="hsi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div><div class="hero-stat-num">15+ Years</div><div class="hero-stat-label">Serving the community</div></div>
+          </div>
+          <div class="hcdiv"></div>
+          <div class="hero-stat">
+            <div class="hsi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="hero-stat-num">On Time</div><div class="hero-stat-label">Every visit, guaranteed</div></div>
+          </div>
+          <div class="hcdiv"></div>
+          <div class="hero-stat">
+            <div class="hsi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <div><div class="hero-stat-num">Fair Prices</div><div class="hero-stat-label">No surprise charges</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Licensed &amp; Insured
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Parts On the Truck
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      20-Minute Response
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      Free Estimates
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec">
+    <div class="svc-header">
+      <div>
+        <div class="label fi">What We Do</div>
+        <h2 class="sec-title fi d1">Complete HVAC Solutions,<br/>Start to Finish</h2>
+      </div>
+      <p class="sec-sub fi d2" style="text-align:right;max-width:300px;">From brand-new installs to same-day repairs — we carry what we need on the truck.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card fi d1">
+        <div class="svc-num">01</div>
+        <h3>New AC Installation</h3>
+        <p>Full system installation from start to finish. Dustin's seamless setups have earned rave reviews — handled professionally, on time, every time.</p>
+      </div>
+      <div class="svc-card fi d2">
+        <div class="svc-num">02</div>
+        <h3>AC Repair &amp; Diagnostics</h3>
+        <p>Quick, accurate diagnosis on any brand or system. We find the problem and fix it right — same-day service available when you need it most.</p>
+      </div>
+      <div class="svc-card fi d3">
+        <div class="svc-num">03</div>
+        <h3>Duct Work &amp; Air Flow</h3>
+        <p>New duct installation and replacement for better air flow and efficiency. Reasonable pricing and quality work that holds up for years.</p>
+      </div>
+      <div class="svc-card fi d4">
+        <div class="svc-num">04</div>
+        <h3>AC Cleaning &amp; Tune-Up</h3>
+        <p>Full system cleanings that extend equipment life and cut energy bills. We arrive prepared — materials on the truck, job done in one visit.</p>
+      </div>
+      <div class="svc-card fi d5">
+        <div class="svc-num">05</div>
+        <h3>Capacitor &amp; Freon Service</h3>
+        <p>Capacitor replacement and refrigerant recharge done right the first time. No return trips — we stock what you need and finish on the spot.</p>
+      </div>
+      <div class="svc-card fi d6">
+        <div class="svc-num">06</div>
+        <h3>Thermostat &amp; Controls</h3>
+        <p>From basic thermostat swaps to full control troubleshooting — we diagnose fast and get your system communicating with your equipment again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec">
+    <div class="about-grid">
+      <div class="about-left fi">
+        <div class="label">About Ancov</div>
+        <h2 class="sec-title">15 Years of Showing Up and Getting It Right</h2>
+        <div class="yrs-badge">
+          <div class="yrs-num">15+</div>
+          <div class="yrs-text">Years Serving<br/>Hillsborough County</div>
+        </div>
+        <p>Ancov Air Conditioning has been the go-to HVAC contractor in Thonotosassa and surrounding areas for over 15 years. Customers keep coming back because they know what to expect: an on-time technician, honest advice on what's actually needed, and a price that won't surprise them.</p>
+        <p>Whether you're a homeowner, a property manager, or running a mobile home park — Ancov treats every call with the same care and professionalism that has built this reputation one job at a time.</p>
+      </div>
+      <div class="proof-cards fi d2">
+        <div class="proof-card">
+          <div class="proof-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div>
+            <h4>Punctual Every Time</h4>
+            <p>When Ancov says they'll be there, they mean it. Chris had a tech on-site in 20 minutes flat — no four-hour windows, no excuses.</p>
+          </div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div>
+            <h4>Honest, Affordable Pricing</h4>
+            <p>No hidden fees, no unnecessary upsells. Ancov helps you find the best solution for your budget — and they're upfront about it from the start.</p>
+          </div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+          <div>
+            <h4>Parts On the Truck</h4>
+            <p>Capacitors, refrigerant, filters — the team arrives ready. Most repairs are completed in a single visit. No waiting on parts, no second appointments.</p>
+          </div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div>
+            <h4>Polite &amp; Professional</h4>
+            <p>From Chris on the phone to the techs on-site — every interaction is courteous, clear, and respectful. The kind of company you're happy to recommend.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="sec">
+    <div class="rev-top fi">
+      <div>
+        <div class="label">Customer Reviews</div>
+        <h2 class="sec-title">Don't Take Our Word for It</h2>
+      </div>
+      <div class="gbadge">
+        <div class="gbadge-score">5.0</div>
+        <div>
+          <div class="gbadge-stars">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="gbadge-label">20 reviews on Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="rev-grid">
+
+      <div class="rev-card fi d1">
+        <div class="rev-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="rev-text">Ancov is excellent and has been my go-to company for all my HVAC needs for about 15 years. When my AC got clogged and my thermostat stopped working, Chris had someone out to my house in 20 minutes flat. Absolutely outstanding.</p>
+        <div class="rev-author"><div class="rev-av">JE</div><div><div class="rev-name">Jessica Evans</div><div class="rev-src">Google Review · Local Guide</div></div></div>
+      </div>
+
+      <div class="rev-card fi d2">
+        <div class="rev-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="rev-text">I wholeheartedly endorse Ancov for all heating and cooling needs. Had two new AC units installed and the experience was seamless. Their exceptional service has impressed me for years.</p>
+        <div class="rev-author"><div class="rev-av">DD</div><div><div class="rev-name">Delwin Davis</div><div class="rev-src">Google Review</div></div></div>
+      </div>
+
+      <div class="rev-card fi d3">
+        <div class="rev-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="rev-text">They arrived early, cleaned my AC, replaced the capacitor, and added Freon — all in one visit because they had the materials on the truck. Everything done in a timely manner. Very nice people. Will be calling again.</p>
+        <div class="rev-author"><div class="rev-av">LB</div><div><div class="rev-name">LAB Burdsall</div><div class="rev-src">Google Review</div></div></div>
+      </div>
+
+      <div class="rev-card fi d1">
+        <div class="rev-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="rev-text">They show up when they say they will, they're courteous and polite, and they always help me figure out the most affordable solution. I couldn't imagine having any other company handle my air conditioning needs.</p>
+        <div class="rev-author"><div class="rev-av">JM</div><div><div class="rev-name">Jill Mckeown</div><div class="rev-src">Google Review · Local Guide</div></div></div>
+      </div>
+
+      <div class="rev-card fi d2">
+        <div class="rev-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="rev-text">As a mobile home park manager, Ancov technicians are a true pleasure. Straightforward, helpful, and the prices are unbelievable for the quality of work. I can not say enough good things about this company.</p>
+        <div class="rev-author"><div class="rev-av">KV</div><div><div class="rev-name">Kay Vance</div><div class="rev-src">Google Review</div></div></div>
+      </div>
+
+      <div class="rev-card fi d3">
+        <div class="rev-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="rev-text">Professional, efficient, and excellent work. I could go on forever about how courteous the employees are. This is the AC company I will use from now on — very professional, did a great job.</p>
+        <div class="rev-author"><div class="rev-av">MB</div><div><div class="rev-name">Michael Bork</div><div class="rev-src">Google Review · Local Guide</div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec">
+    <div class="fi">
+      <div class="label">Get In Touch</div>
+      <h2 class="sec-title">Request a Free Estimate</h2>
+      <p class="sec-sub">Call us directly or fill out the form — we'll get back to you quickly with honest, no-pressure advice.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="cdetails fi d1">
+        <div class="cdetail">
+          <div class="cdi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+          <div><div class="cdl">Phone</div><div class="cdv"><a href="tel:8139863983">(813) 986-3983</a></div></div>
+        </div>
+        <div class="cdetail">
+          <div class="cdi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="cdl">Address</div><div class="cdv">14240 US-301, Thonotosassa, FL 33592</div></div>
+        </div>
+        <div class="cdetail">
+          <div class="cdi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><div class="cdl">Hours</div><div class="cdv">Mon–Fri · Closes 5 PM</div></div>
+        </div>
+        <div class="cdetail">
+          <div class="cdi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+          <div><div class="cdl">Service Area</div><div class="cdv">Thonotosassa, Plant City &amp; Hillsborough County</div></div>
+        </div>
+      </div>
+
+      <div class="form-wrap fi d2">
+        <h3>Send a Message</h3>
+        <p>We'll follow up with a free, no-pressure estimate for your HVAC needs.</p>
+        <div class="ui-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          UI only — for immediate help call (813) 986-3983
+        </div>
+        <div class="f-row">
+          <div class="fg"><label for="fn">Full Name</label><input type="text" id="fn" placeholder="Jane Smith" autocomplete="name" /></div>
+          <div class="fg"><label for="fp">Phone</label><input type="tel" id="fp" placeholder="(813) 555-0100" autocomplete="tel" /></div>
+        </div>
+        <div class="fg"><label for="fe">Email Address</label><input type="email" id="fe" placeholder="jane@email.com" autocomplete="email" /></div>
+        <div class="fg">
+          <label for="fs">Service Needed</label>
+          <div class="sel-wrap">
+            <select id="fs">
+              <option value="" disabled selected>Select a service...</option>
+              <option>New AC Installation</option>
+              <option>AC Repair &amp; Diagnostics</option>
+              <option>Duct Work</option>
+              <option>AC Cleaning &amp; Tune-Up</option>
+              <option>Capacitor / Freon Service</option>
+              <option>Thermostat &amp; Controls</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label for="fm">Message</label><textarea id="fm" rows="4" placeholder="Describe your AC issue or project..."></textarea></div>
+        <button type="button" class="btn-submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send My Request
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Ancov Air Conditioning LLC</div>
+    <div class="footer-copy">© 2025 Ancov Air Conditioning LLC. All Rights Reserved. · Thonotosassa, FL</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10));
+
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  document.querySelectorAll('.mnl').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
